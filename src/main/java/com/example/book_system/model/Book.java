@@ -7,9 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.Check;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
 @Table(name = "books")
 @Getter
@@ -41,9 +38,6 @@ public class Book {
     @Column(nullable = false)
     @Check(constraints = "available_copies >= 0")
     private Integer availableCopies;
-
-    @OneToMany(mappedBy = "book")
-    private List<BookLoan> bookLoanList = new ArrayList<>();
 
     public Book(Long id) {
         this.id = id;

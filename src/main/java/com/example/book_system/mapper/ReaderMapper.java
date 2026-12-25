@@ -1,10 +1,11 @@
 package com.example.book_system.mapper;
 
+import com.example.book_system.dto.BookLoanDto;
 import com.example.book_system.dto.NewReaderDto;
 import com.example.book_system.dto.ReaderDto;
+import com.example.book_system.dto.ReaderWithoutBookDto;
 import com.example.book_system.model.Reader;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ReaderMapper {
@@ -15,12 +16,11 @@ public class ReaderMapper {
                 readerDto.lastName(),
                 readerDto.email(),
                 readerDto.phone(),
-                readerDto.registrationDate(),
-                BookLoanMapper.toEntity(readerDto.bookLoanList())
+                readerDto.registrationDate()
         );
     }
 
-    public static ReaderDto toDto(Reader reader) {
+    public static ReaderDto toDto(Reader reader, List<BookLoanDto> bookLoanList) {
         return new ReaderDto(
                 reader.getId(),
                 reader.getFirstName(),
@@ -28,23 +28,8 @@ public class ReaderMapper {
                 reader.getEmail(),
                 reader.getPhone(),
                 reader.getRegistrationDate(),
-                BookLoanMapper.toDto(reader.getBookLoanList())
+                bookLoanList
         );
-    }
-
-    public static List<ReaderDto> toDto(List<Reader> readers) {
-        return readers.stream()
-                .map(ReaderMapper::toDto)
-                .toList();
-    }
-
-    public static List<Reader> toEntity(List<ReaderDto> readerDtoList) {
-        if (readerDtoList == null || readerDtoList.isEmpty()) {
-            return new ArrayList<>();
-        }
-        return readerDtoList.stream()
-                .map(ReaderMapper::toEntity)
-                .toList();
     }
 
     public static Reader toEntity(NewReaderDto readerDto) {
@@ -54,8 +39,42 @@ public class ReaderMapper {
                 readerDto.lastName(),
                 readerDto.email(),
                 readerDto.phone(),
-                null,
                 null
+        );
+    }
+
+    public static List<ReaderWithoutBookDto> toDto(List<Reader> readerList) {
+        return readerList.stream()
+                .map(x -> new ReaderWithoutBookDto(
+                        x.getId(),
+                        x.getFirstName(),
+                        x.getLastName(),
+                        x.getEmail(),
+                        x.getPhone(),
+                        x.getRegistrationDate()
+                ))
+                .toList();
+    }
+
+    public static ReaderWithoutBookDto toDto(Reader reader) {
+        return new ReaderWithoutBookDto(
+                reader.getId(),
+                reader.getFirstName(),
+                reader.getLastName(),
+                reader.getEmail(),
+                reader.getPhone(),
+                reader.getRegistrationDate()
+        );
+    }
+
+    public static Reader toEntity(ReaderWithoutBookDto readerWithoutBookDto) {
+        return new Reader(
+                readerWithoutBookDto.id(),
+                readerWithoutBookDto.firstName(),
+                readerWithoutBookDto.lastName(),
+                readerWithoutBookDto.email(),
+                readerWithoutBookDto.phone(),
+                readerWithoutBookDto.registrationDate()
         );
     }
 }

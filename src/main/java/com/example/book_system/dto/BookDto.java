@@ -5,8 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
-import java.util.List;
-
 public record BookDto(
         @NotNull(message = "Book id must be not null") Long id,
 
@@ -21,8 +19,6 @@ public record BookDto(
 
         @Min(value = 0, message = "Total copies >= 0") Integer totalCopies,
 
-        @Min(value = 0, message = "Available copies >= 0") Integer availableCopies,
-
-        List<BookLoanDto> bookLoanList
+        @Min(value = 0, message = "Available copies >= 0") Integer availableCopies
 ) {
 }

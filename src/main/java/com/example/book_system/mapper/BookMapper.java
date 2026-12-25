@@ -1,6 +1,7 @@
 package com.example.book_system.mapper;
 
 import com.example.book_system.dto.BookDto;
+import com.example.book_system.dto.BookUpdateDto;
 import com.example.book_system.dto.NewBookDto;
 import com.example.book_system.model.Book;
 
@@ -16,8 +17,7 @@ public class BookMapper {
                 bookDto.isbn(),
                 bookDto.publicationYear(),
                 bookDto.totalCopies(),
-                bookDto.availableCopies(),
-                BookLoanMapper.toEntity(bookDto.bookLoanList()));
+                bookDto.availableCopies());
     }
 
     public static BookDto toDto(Book book) {
@@ -28,8 +28,7 @@ public class BookMapper {
                 book.getIsbn(),
                 book.getPublicationYear(),
                 book.getTotalCopies(),
-                book.getAvailableCopies(),
-                BookLoanMapper.toDto(book.getBookLoanList())
+                book.getAvailableCopies()
         );
     }
 
@@ -56,8 +55,19 @@ public class BookMapper {
                 newBookDto.isbn(),
                 newBookDto.publicationYear(),
                 newBookDto.totalCopies(),
-                newBookDto.totalCopies(),
-                null
+                newBookDto.totalCopies()
+        );
+    }
+
+    public static Book toEntity(BookUpdateDto bookUpdateDto, Integer availableCopies) {
+        return new Book(
+                bookUpdateDto.id(),
+                bookUpdateDto.title(),
+                bookUpdateDto.author(),
+                bookUpdateDto.isbn(),
+                bookUpdateDto.publicationYear(),
+                bookUpdateDto.totalCopies(),
+                availableCopies
         );
     }
 }

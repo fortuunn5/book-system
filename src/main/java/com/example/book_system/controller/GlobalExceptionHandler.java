@@ -1,6 +1,7 @@
 package com.example.book_system.controller;
 
 import com.example.book_system.exception.BookNotAvailableException;
+import com.example.book_system.exception.BookQuantityReductionException;
 import com.example.book_system.exception.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,5 +43,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BookNotAvailableException.class)
     public ResponseEntity<?> BookNotAvailableException(Exception ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+    }
+
+    @ExceptionHandler(BookQuantityReductionException.class)
+    public ResponseEntity<?> BookQuantityReductionException(Exception ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ex.getMessage());
     }
 }

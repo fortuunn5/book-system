@@ -1,6 +1,7 @@
 package com.example.book_system.service;
 
 import com.example.book_system.dto.BookDto;
+import com.example.book_system.dto.BookUpdateDto;
 import com.example.book_system.dto.NewBookDto;
 
 import java.util.List;
@@ -12,7 +13,7 @@ public interface BookService {
 
     List<BookDto> getAllBooks(String title, String author);
 
-    BookDto updateBook(BookDto book);
+    BookDto updateBook(BookUpdateDto book);
 
     void deleteBookById(Long id);
 

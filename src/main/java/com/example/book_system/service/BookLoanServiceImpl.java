@@ -18,6 +18,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class BookLoanServiceImpl implements BookLoanService {
     private final BookLoanRepository bookLoanRepository;
     private final BookService bookService;
@@ -27,7 +28,6 @@ public class BookLoanServiceImpl implements BookLoanService {
 
     //TODO: надо ли разрешить читателю выдавать несколько одинаковых книг?
     @Override
-    @Transactional
     public BookLoanDto createBookLoan(NewBookLoanDto bookLoan) {
         BookLoan newBookLoan = BookLoanMapper.toEntity(bookLoan);
 
@@ -52,7 +52,6 @@ public class BookLoanServiceImpl implements BookLoanService {
     }
 
     @Override
-    @Transactional
     public BookLoanDto returnBookById(Long id) {
         BookLoan bookLoan = bookLoanRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Book loan not found with id: " + id));
@@ -64,10 +63,10 @@ public class BookLoanServiceImpl implements BookLoanService {
         return BookLoanMapper.toDto(bookLoanRepository.save(bookLoan));
     }
 
+    //TODO: spring batch
     @Override
-    @Transactional
-    @Scheduled(cron = "0 0 0 * * *", zone = "Europe/Samara")
-    public int updateOverdueLoans() {
-        return bookLoanRepository.overdueBookLoans();
+    @Scheduled(cron = "0 0 0 * * *", zone = "${book-system.scheduler.zone}")
+    public void updateOverdueLoans() {
+        int count = bookLoanRepository.overdueBookLoans();
     }
 }

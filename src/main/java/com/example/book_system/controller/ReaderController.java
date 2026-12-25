@@ -2,7 +2,9 @@ package com.example.book_system.controller;
 
 import com.example.book_system.dto.NewReaderDto;
 import com.example.book_system.dto.ReaderDto;
+import com.example.book_system.dto.ReaderWithoutBookDto;
 import com.example.book_system.service.ReaderService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +19,7 @@ public class ReaderController {
     private final ReaderService readerService;
 
     @PostMapping
-    public ResponseEntity<ReaderDto> createReader(@RequestBody NewReaderDto newReader) {
+    public ResponseEntity<ReaderWithoutBookDto> createReader(@Valid @RequestBody NewReaderDto newReader) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(readerService.createReader(newReader));
     }
@@ -28,12 +30,12 @@ public class ReaderController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ReaderDto>> getAllReaders() {
+    public ResponseEntity<List<ReaderWithoutBookDto>> getAllReaders() {
         return ResponseEntity.ok(readerService.getAllReaders());
     }
 
     @PutMapping
-    public ResponseEntity<ReaderDto> updateReader(@RequestBody ReaderDto upReader) {
+    public ResponseEntity<ReaderDto> updateReader(@Valid @RequestBody ReaderWithoutBookDto upReader) {
         return ResponseEntity.ok(readerService.updateReader(upReader));
     }
 

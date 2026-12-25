@@ -2,17 +2,18 @@ package com.example.book_system.service;
 
 import com.example.book_system.dto.NewReaderDto;
 import com.example.book_system.dto.ReaderDto;
+import com.example.book_system.dto.ReaderWithoutBookDto;
 
 import java.util.List;
 
 public interface ReaderService {
-    ReaderDto createReader(NewReaderDto reader);
+    ReaderWithoutBookDto createReader(NewReaderDto reader);
 
     ReaderDto getReaderById(Long id);
 
-    List<ReaderDto> getAllReaders();
+    List<ReaderWithoutBookDto> getAllReaders();
 
-    ReaderDto updateReader(ReaderDto reader);
+    ReaderDto updateReader(ReaderWithoutBookDto reader);
 
     void deleteReaderById(Long id);
 }

@@ -14,5 +14,5 @@ public interface BookLoanService {
 
     BookLoanDto returnBookById(Long id);
 
-    int updateOverdueLoans();
+    void updateOverdueLoans();
 }

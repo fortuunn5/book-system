@@ -1,5 +1,6 @@
 package com.example.book_system.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
@@ -22,6 +23,7 @@ public record ReaderDto(
         )
         String phone,
 
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy HH:mm:ss")
         LocalDateTime registrationDate,
 
         List<BookLoanDto> bookLoanList

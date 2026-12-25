@@ -7,8 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "readers")
@@ -32,11 +30,8 @@ public class Reader {
     @Column(nullable = false, unique = true)
     private String phone;
 
-    @Column(nullable = false)
+    @Column(nullable = false, updatable = false)
     private LocalDateTime registrationDate;
-
-    @OneToMany(mappedBy = "reader", orphanRemoval = true)
-    private List<BookLoan> bookLoanList = new ArrayList<>();
 
     public Reader(Long id) {
         this.id = id;

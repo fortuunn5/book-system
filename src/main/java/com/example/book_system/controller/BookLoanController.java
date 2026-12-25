@@ -3,6 +3,7 @@ package com.example.book_system.controller;
 import com.example.book_system.dto.BookLoanDto;
 import com.example.book_system.dto.NewBookLoanDto;
 import com.example.book_system.service.BookLoanService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +18,7 @@ public class BookLoanController {
     private final BookLoanService bookLoanService;
 
     @PostMapping
-    public ResponseEntity<BookLoanDto> createBookLoan(@RequestBody NewBookLoanDto newBookLoan) {
+    public ResponseEntity<BookLoanDto> createBookLoan(@Valid @RequestBody NewBookLoanDto newBookLoan) {
         return new ResponseEntity<>(bookLoanService.createBookLoan(newBookLoan), HttpStatus.CREATED);
     }
 

@@ -1,6 +1,7 @@
 package com.example.book_system.controller;
 
 import com.example.book_system.dto.BookDto;
+import com.example.book_system.dto.BookUpdateDto;
 import com.example.book_system.dto.NewBookDto;
 import com.example.book_system.service.BookService;
 import jakarta.validation.Valid;
@@ -38,7 +39,7 @@ public class BookController {
     }
 
     @PutMapping
-    public ResponseEntity<BookDto> updateBook(@Valid @RequestBody BookDto book) {
+    public ResponseEntity<BookDto> updateBook(@Valid @RequestBody BookUpdateDto book) {
         return ResponseEntity
                 .ok(bookService.updateBook(book));
     }
