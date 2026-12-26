@@ -11,10 +11,12 @@ import com.example.book_system.model.Book;
 import com.example.book_system.repository.BookRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -25,7 +27,12 @@ public class BookServiceImpl implements BookService {
     public BookDto createBook(NewBookDto bookDto) {
         Book book = BookMapper.toEntity(bookDto);
         book.setAvailableCopies(book.getTotalCopies());
-        return BookMapper.toDto(bookRepository.save(book));
+
+        bookRepository.save(book);
+
+        log.info("New book created: {}", bookDto);
+
+        return BookMapper.toDto(book);
     }
 
     @Override
@@ -51,12 +58,18 @@ public class BookServiceImpl implements BookService {
         Integer upAvailableCopies = upBookDto.totalCopies() - bookDto.totalCopies() + bookDto.availableCopies();
         Book upBook = BookMapper.toEntity(upBookDto, upAvailableCopies);
 
-        return BookMapper.toDto(bookRepository.save(upBook));
+        bookRepository.save(upBook);
+
+        log.info("Book updated with id: {}", upBookDto.id());
+
+        return BookMapper.toDto(upBook);
     }
 
     @Override
     public void deleteBookById(Long id) {
         bookRepository.deleteById(id);
+
+        log.info("Book deleted with id: {}", id);
     }
 
     @Override
@@ -67,6 +80,8 @@ public class BookServiceImpl implements BookService {
         if (res == 0) {
             throw new BookNotAvailableException("No available copies of this book");
         }
+
+        log.info("Book taken with id: {}", bookId);
     }
 
     @Override

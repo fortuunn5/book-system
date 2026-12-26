@@ -9,6 +9,7 @@ import com.example.book_system.model.Status;
 import com.example.book_system.repository.BookLoanRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @Transactional
+@Slf4j
 public class BookLoanServiceImpl implements BookLoanService {
     private final BookLoanRepository bookLoanRepository;
     private final BookService bookService;
@@ -37,6 +39,10 @@ public class BookLoanServiceImpl implements BookLoanService {
         newBookLoan.setLoanDate(now);
         newBookLoan.setDueDate(now.plusWeeks(duePeriodWeeks));
         newBookLoan.setStatus(Status.ACTIVE);
+
+        bookLoanRepository.save(newBookLoan);
+
+        log.info("New loan created with id={}, book_id={}, reader_id={}", bookLoan.bookId(), bookLoan.bookId(), bookLoan.readerId());
 
         return BookLoanMapper.toDto(bookLoanRepository.save(newBookLoan));
     }
@@ -59,8 +65,11 @@ public class BookLoanServiceImpl implements BookLoanService {
         bookLoan.setReturnDate(LocalDate.now());
 
         bookService.returnBook(bookLoan.getBook().getId());
+        bookLoanRepository.save(bookLoan);
 
-        return BookLoanMapper.toDto(bookLoanRepository.save(bookLoan));
+        log.info("Book returned with id: {}", bookLoan.getBook().getId());
+
+        return BookLoanMapper.toDto(bookLoan);
     }
 
     //TODO: spring batch
@@ -68,5 +77,7 @@ public class BookLoanServiceImpl implements BookLoanService {
     @Scheduled(cron = "0 0 0 * * *", zone = "${book-system.scheduler.zone}")
     public void updateOverdueLoans() {
         int count = bookLoanRepository.overdueBookLoans();
+
+        log.info("Overdue status set for {} books", count);
     }
 }

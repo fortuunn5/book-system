@@ -10,6 +10,7 @@ import com.example.book_system.model.Reader;
 import com.example.book_system.repository.ReaderRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -18,6 +19,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @Transactional
+@Slf4j
 public class ReaderServiceImpl implements ReaderService {
     private final ReaderRepository readerRepository;
     private final BookLoanService bookLoanService;
@@ -26,7 +28,12 @@ public class ReaderServiceImpl implements ReaderService {
     public ReaderWithoutBookDto createReader(NewReaderDto newReaderDto) {
         Reader newReader = ReaderMapper.toEntity(newReaderDto);
         newReader.setRegistrationDate(LocalDateTime.now());
-        return ReaderMapper.toDto(readerRepository.save(newReader));
+
+        readerRepository.save(newReader);
+
+        log.info("New reader created with name: {} {}", newReaderDto.firstName(), newReaderDto.lastName());
+
+        return ReaderMapper.toDto(newReader);
     }
 
     @Override
@@ -51,6 +58,8 @@ public class ReaderServiceImpl implements ReaderService {
         Reader upReader = ReaderMapper.toEntity(readerDto);
         readerRepository.save(upReader);
 
+        log.info("Reader updated with id: {}", readerDto.id());
+
         List<BookLoanDto> bookLoanDtoList = bookLoanService.getAllBookLoansByReaderId(upReader.getId());
 
         return ReaderMapper.toDto(upReader, bookLoanDtoList);
@@ -59,5 +68,7 @@ public class ReaderServiceImpl implements ReaderService {
     @Override
     public void deleteReaderById(Long id) {
         readerRepository.deleteById(id);
+
+        log.info("Reader deleted with id: {}", id);
     }
 }

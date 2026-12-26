@@ -17,4 +17,13 @@ public record NewReaderDto(
         )
         String phone
 ) {
+    @Override
+    public String toString() {
+        return "NewReaderDto{" +
+                "firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", email='" + "*****" + '\'' +
+                ", phone='" + "*****" + '\'' +
+                '}';
+    }
 }

@@ -28,4 +28,16 @@ public record ReaderDto(
 
         List<BookLoanDto> bookLoanList
 ) {
+    @Override
+    public String toString() {
+        return "ReaderDto{" +
+                "id=" + id +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", email='" + "*****" + '\'' +
+                ", phone='" + "*****" + '\'' +
+                ", registrationDate=" + registrationDate +
+                ", bookLoanList=" + bookLoanList +
+                '}';
+    }
 }

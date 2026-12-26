@@ -25,4 +25,15 @@ public record ReaderWithoutBookDto(
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy HH:mm:ss")
         LocalDateTime registrationDate
 ) {
+    @Override
+    public String toString() {
+        return "ReaderWithoutBookDto{" +
+                "id=" + id +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", email='" + "*****" + '\'' +
+                ", phone='" + "*****" + '\'' +
+                ", registrationDate=" + registrationDate +
+                '}';
+    }
 }
