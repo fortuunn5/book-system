@@ -3,15 +3,15 @@ package com.example.book_system.service;
 import com.example.book_system.dto.BookDto;
 import com.example.book_system.dto.BookUpdateDto;
 import com.example.book_system.dto.NewBookDto;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface BookService {
     BookDto createBook(NewBookDto book);
 
     BookDto getBookById(Long id);
 
-    List<BookDto> getAllBooks(String title, String author);
+    Page<BookDto> getAllBooks(String title, String author, Pageable pageable);
 
     BookDto updateBook(BookUpdateDto book);
 

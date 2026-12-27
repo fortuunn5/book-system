@@ -6,11 +6,11 @@ import com.example.book_system.dto.ReaderWithoutBookDto;
 import com.example.book_system.service.ReaderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -30,8 +30,8 @@ public class ReaderController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ReaderWithoutBookDto>> getAllReaders() {
-        return ResponseEntity.ok(readerService.getAllReaders());
+    public ResponseEntity<Page<ReaderWithoutBookDto>> getAllReaders(Pageable pageable) {
+        return ResponseEntity.ok(readerService.getAllReaders(pageable));
     }
 
     @PutMapping

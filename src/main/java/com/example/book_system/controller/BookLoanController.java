@@ -5,11 +5,11 @@ import com.example.book_system.dto.NewBookLoanDto;
 import com.example.book_system.service.BookLoanService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -23,13 +23,14 @@ public class BookLoanController {
     }
 
     @GetMapping("/reader/{readerId}")
-    public ResponseEntity<List<BookLoanDto>> getAllBookLoansByReaderId(@PathVariable(name = "readerId") Long readerId) {
-        return ResponseEntity.ok(bookLoanService.getAllBookLoansByReaderId(readerId));
+    public ResponseEntity<Page<BookLoanDto>> getAllBookLoansByReaderId(@PathVariable(name = "readerId") Long readerId,
+                                                                       Pageable pageable) {
+        return ResponseEntity.ok(bookLoanService.getAllBookLoansByReaderId(readerId, pageable));
     }
 
     @GetMapping("/overdue")
-    public ResponseEntity<List<BookLoanDto>> getAllOverdueBooks() {
-        return ResponseEntity.ok(bookLoanService.getAllOverdueBooks());
+    public ResponseEntity<Page<BookLoanDto>> getAllOverdueBooks(Pageable pageable) {
+        return ResponseEntity.ok(bookLoanService.getAllOverdueBooks(pageable));
     }
 
     @PutMapping("/{id}/return")

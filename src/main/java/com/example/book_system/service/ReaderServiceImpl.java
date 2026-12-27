@@ -11,6 +11,8 @@ import com.example.book_system.repository.ReaderRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -47,8 +49,9 @@ public class ReaderServiceImpl implements ReaderService {
     }
 
     @Override
-    public List<ReaderWithoutBookDto> getAllReaders() {
-        return ReaderMapper.toDto(readerRepository.findAll());
+    public Page<ReaderWithoutBookDto> getAllReaders(Pageable pageable) {
+        return readerRepository.findAll(pageable)
+                .map(ReaderMapper::toDto);
     }
 
     @Override

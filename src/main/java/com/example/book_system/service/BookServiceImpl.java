@@ -12,9 +12,9 @@ import com.example.book_system.repository.BookRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Slf4j
 @Service
@@ -43,8 +43,9 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public List<BookDto> getAllBooks(String title, String author) {
-        return BookMapper.toDto(bookRepository.findAll(title, author));
+    public Page<BookDto> getAllBooks(String title, String author, Pageable pageable) {
+        return bookRepository.findAll(title, author, pageable)
+                .map(BookMapper::toDto);
     }
 
     @Override

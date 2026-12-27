@@ -11,6 +11,8 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -53,8 +55,15 @@ public class BookLoanServiceImpl implements BookLoanService {
     }
 
     @Override
-    public List<BookLoanDto> getAllOverdueBooks() {
-        return BookLoanMapper.toDto(bookLoanRepository.findAllByStatus(Status.OVERDUE));
+    public Page<BookLoanDto> getAllBookLoansByReaderId(Long readerId, Pageable pageable) {
+        return bookLoanRepository.findAllByReaderId(readerId, pageable)
+                .map(BookLoanMapper::toDto);
+    }
+
+    @Override
+    public Page<BookLoanDto> getAllOverdueBooks(Pageable pageable) {
+        return bookLoanRepository.findAllByStatus(Status.OVERDUE, pageable)
+                .map(BookLoanMapper::toDto);
     }
 
     @Override

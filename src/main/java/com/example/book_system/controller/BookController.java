@@ -6,11 +6,11 @@ import com.example.book_system.dto.NewBookDto;
 import com.example.book_system.service.BookService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -32,10 +32,11 @@ public class BookController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<BookDto>> getAllBooks(@RequestParam(required = false) String title,
-                                                     @RequestParam(required = false) String author) {
+    public ResponseEntity<Page<BookDto>> getAllBooks(@RequestParam(required = false) String title,
+                                                     @RequestParam(required = false) String author,
+                                                     Pageable pageable) {
         return ResponseEntity
-                .ok(bookService.getAllBooks(title, author));
+                .ok(bookService.getAllBooks(title, author, pageable));
     }
 
     @PutMapping
